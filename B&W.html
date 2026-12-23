@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black & White</title>
+    <link rel="stylesheet" href="diseñoB&W.css">
+</head>
+<body>
+
+    <div class="botones">
+        <h1>Black & White</h1>
+        <h2 id="total-dia">Total del día: $0</h2>
+
+        <button class="btn" onclick="agregarServicio('Corte', 150)">Corte</button>
+        <button class="btn" onclick="agregarServicio('Corte + Barba', 200)">Corte + Barba</button>
+        <button class="btn" onclick="agregarServicio('Corte escolar', 120)">Corte escolar</button>
+        <button class="btn" onclick="agregarServicio('Barba', 70)">Barba</button>
+
+        <div class="extras">
+            <input type="number" id="monto-extra" placeholder="Monto extra ($)" min="0">
+            <div class="botones-extra">
+                <button class="btn-extra" onclick="agregarExtra('Grecas')">+ Grecas</button>
+                <button class="btn-extra" onclick="agregarExtra('Propina')">+ Propina</button>
+            </div>
+        </div>
+
+        <h3 id="titulo-historial">Historial de Servicios (0):</h3>
+        <ul id="historial-servicios"></ul>
+
+        <button class="btn-whatsapp" onclick="copiarReporteWhatsApp()">Copiar reporte para WhatsApp</button>
+        <button class="btn-reiniciar" onclick="reiniciarDia()">Reiniciar día</button>
+    </div>
+
+    <script src="Ingresos.js"></script>
+</body>
+</html>

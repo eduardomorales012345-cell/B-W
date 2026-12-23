@@ -1,0 +1,242 @@
+/* 1. Reset rápido y fondo principal */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0F0F11; /* Negro obsidiana */
+    color: #F4F4F5;            /* Blanco hueso */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+/* 2. La tarjeta principal (envuelve todo tu HTML) */
+.botones {
+    background-color: #18181B; /* Gris zinc muy oscuro */
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #3F3F46; /* Borde gris acero fino */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. Títulos y el marcador del total */
+h1 {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: #F4F4F5;
+}
+
+#total-dia {
+    background-color: #27272A; /* Gris grafito */
+    border: 1px solid #3F3F46;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    color: #F4F4F5;
+}
+
+/* 4. Botones de servicios (.btn) */
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    background-color: #F4F4F5; /* Contraste blanco hueso */
+    color: #0F0F11;            /* Texto oscuro */
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+    background-color: #E4E4E7; /* Se apaga ligeramente al pasar el mouse */
+}
+
+.btn:active {
+    transform: scale(0.98);    /* Efecto de hundimiento al hacer clic */
+}
+
+/* 5. Historial de servicios */
+h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #A1A1AA;            /* Gris ceniza para texto secundario */
+    margin: 24px 0 12px 0;
+}
+
+#historial-servicios {
+    list-style: none;          /* Quita los puntitos de la lista */
+}
+
+#historial-servicios li {
+    background-color: #27272A;
+    border-left: 3px solid #F4F4F5; /* Detalle urbano elegante */
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #F4F4F5;
+}
+
+.extras {
+    margin: 18px 0;
+    padding-top: 15px;
+    border-top: 1px solid #3F3F46;
+}
+
+#monto-extra {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #27272A;
+    border: 1px solid #3F3F46;
+    border-radius: 8px;
+    color: #F4F4F5;
+    font-size: 15px;
+}
+
+.botones-extra {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-extra {
+    flex: 1;
+    padding: 10px;
+    background-color: transparent;
+    color: #F4F4F5;
+    border: 1px solid #F4F4F5;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-extra:hover {
+    background-color: #F4F4F5;
+    color: #0F0F11;
+}
+
+/* Hace que la barra blanca izquierda del historial sea recta y no curva */
+#historial-servicios li {
+    background-color: #27272A;
+    border-left: 3px solid #F4F4F5;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+    font-size: 15px;
+    color: #F4F4F5;
+}
+
+/* Quita las flechitas feas del input type="number" */
+#monto-extra::-webkit-outer-spin-button,
+#monto-extra::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Actualiza tu #historial-servicios li para alinear texto y la X */
+#historial-servicios li {
+    background-color: #27272A;
+    border-left: 3px solid #F4F4F5;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+    font-size: 15px;
+    color: #F4F4F5;
+    display: flex;
+    justify-content: space-between; /* Texto a la izquierda, X a la derecha */
+    align-items: center;
+}
+
+/* Estilo del botón X individual */
+.btn-eliminar {
+    background-color: transparent;
+    color: #A1A1AA;
+    border: 1px solid #3F3F46;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background-color: #ef4444; /* Rojo sutil solo al pasar el mouse */
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+/* Estilo del botón Reiniciar día */
+.btn-reiniciar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: transparent;
+    color: #A1A1AA;
+    border: 1px dashed #3F3F46;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-reiniciar:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+    border-style: solid;
+}
+
+/* Contenedor para nombre + hora dentro de cada renglón */
+.info-servicio {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hora-servicio {
+    font-size: 12px;
+    color: #A1A1AA;
+}
+
+/* Botón para copiar reporte a WhatsApp */
+.btn-whatsapp {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #25D366;
+    color: #0F0F11;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-whatsapp:hover {
+    opacity: 0.9;
+}
+
+.btn-whatsapp:active {
+    transform: scale(0.98);
+}
